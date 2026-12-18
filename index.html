@@ -1,0 +1,2837 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PSM MART — Clothing Wholesale Marketplace · Jamalpur, Ahmedabad</title>
+    <meta
+      name="description"
+      content="PSM MART wholesale men's clothing and casual wear marketplace near Kelawali Masjid, Jamalpur, Ahmedabad. Browse our price-free shirt catalogue, view store photos, read 5.0-rated reviews, and connect on WhatsApp."
+    />
+    <meta property="og:title" content="PSM MART — Clothing Wholesale Marketplace" />
+    <meta
+      property="og:description"
+      content="5.0-rated Men's Clothing & Casual Wear Wholesale Marketplace in Jamalpur, Ahmedabad. Download our price-free wholesale catalogue PDF."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Client-Side Security Headers -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data: blob: https://drive.google.com https://*.googleusercontent.com https://*.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; frame-src 'self' blob:; object-src 'self' blob:; base-uri 'self'; form-action 'self' https://wa.me;"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+
+    <!-- Curated Google Fonts: Playfair Display, Outfit, Oswald, Plus Jakarta Sans, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Oswald:wght@500;600;700&family=Outfit:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg-canvas: #f8f7f4;
+        --bg-surface: #ffffff;
+        --bg-stone: #efece6;
+        --bg-dark: #141720;
+        --bg-dark-elevated: #1c202c;
+        --ink-primary: #141720;
+        --ink-secondary: #4a505c;
+        --ink-muted: #6b7280;
+        --accent-amber: #b45309;
+        --accent-gold: #d97706;
+        --accent-emerald: #0f5132;
+        --border-hairline: rgba(20, 23, 32, 0.09);
+        --border-strong: rgba(20, 23, 32, 0.18);
+        --shadow-card: 0 10px 30px -12px rgba(20, 23, 32, 0.09);
+        --radius-lg: 18px;
+        --radius-md: 12px;
+        --radius-sm: 8px;
+        --bar-height: 42px;
+        --header-height: 60px;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: calc(var(--bar-height) + var(--header-height) + 20px);
+      }
+
+      body {
+        margin: 0;
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        color: var(--ink-primary);
+        background-color: var(--bg-canvas);
+        /* Subtle aesthetic textile-loom weave background */
+        background-image:
+          radial-gradient(circle at 12% 18%, rgba(217, 119, 6, 0.06) 0%, transparent 42%),
+          radial-gradient(circle at 88% 8%, rgba(15, 81, 50, 0.05) 0%, transparent 38%),
+          linear-gradient(to right, rgba(20, 23, 32, 0.028) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(20, 23, 32, 0.028) 1px, transparent 1px);
+        background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        padding-top: var(--bar-height);
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button {
+        font: inherit;
+        cursor: pointer;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--accent-gold);
+        outline-offset: 2px;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      /* =================================================================
+         1. FIXED ANNOUNCEMENT BAR (Multi-Font, Multi-Size, Multi-Color + Outline)
+         ================================================================= */
+      .announcement-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: var(--bar-height);
+        z-index: 70;
+        background: linear-gradient(90deg, #0f1219 0%, #191f2d 50%, #0f1219 100%);
+        border-bottom: 1px solid rgba(251, 191, 36, 0.35);
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+        box-shadow: 0 4px 16px rgba(15, 18, 25, 0.2);
+      }
+
+      .announcement-track {
+        display: flex;
+        align-items: center;
+        width: max-content;
+        animation: marquee-scroll 34s linear infinite;
+        will-change: transform;
+      }
+
+      .announcement-bar:hover .announcement-track,
+      .announcement-bar:focus-within .announcement-track {
+        animation-play-state: paused;
+      }
+
+      .announcement-group {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        padding-right: 28px;
+        white-space: nowrap;
+      }
+
+      .marquee-sep {
+        color: rgba(255, 255, 255, 0.35);
+        font-size: 13px;
+        user-select: none;
+      }
+
+      /* Varied Fonts, Sizes, Colors & Crisp Outlines */
+      .ann-f1 {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-weight: 700;
+        font-size: 17px;
+        letter-spacing: 0.04em;
+        color: #fcd34d;
+        -webkit-text-stroke: 0.75px #090b10;
+        text-shadow:
+          -1px -1px 0 #090b10,
+          1px -1px 0 #090b10,
+          -1px 1px 0 #090b10,
+          1px 1px 0 #090b10;
+      }
+
+      .ann-f2 {
+        font-family: 'Outfit', sans-serif;
+        font-weight: 700;
+        font-size: 13px;
+        letter-spacing: 0.08em;
+        color: #ffffff;
+        -webkit-text-stroke: 0.6px #0f172a;
+        text-shadow:
+          -1px -1px 0 #0f172a,
+          1px -1px 0 #0f172a,
+          -1px 1px 0 #0f172a,
+          1px 1px 0 #0f172a;
+      }
+
+      .ann-f3 {
+        font-family: 'Oswald', sans-serif;
+        font-weight: 600;
+        font-size: 15px;
+        letter-spacing: 0.05em;
+        color: #6ee7b7;
+        -webkit-text-stroke: 0.7px #022c22;
+        text-shadow:
+          -1px -1px 0 #022c22,
+          1px -1px 0 #022c22,
+          -1px 1px 0 #022c22,
+          1px 1px 0 #022c22;
+      }
+
+      .ann-f4 {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-style: italic;
+        font-weight: 600;
+        font-size: 15px;
+        color: #93c5fd;
+        -webkit-text-stroke: 0.6px #172554;
+        text-shadow:
+          -1px -1px 0 #172554,
+          1px -1px 0 #172554,
+          -1px 1px 0 #172554,
+          1px 1px 0 #172554;
+      }
+
+      .ann-f5 {
+        font-family: 'JetBrains Mono', monospace;
+        font-weight: 600;
+        font-size: 12.5px;
+        color: #fda4af;
+        -webkit-text-stroke: 0.55px #4c0519;
+        text-shadow:
+          -1px -1px 0 #4c0519,
+          1px -1px 0 #4c0519,
+          -1px 1px 0 #4c0519,
+          1px 1px 0 #4c0519;
+      }
+
+      .ann-f6 {
+        font-family: 'Oswald', sans-serif;
+        font-weight: 700;
+        font-size: 14.5px;
+        letter-spacing: 0.06em;
+        color: #fdba74;
+        -webkit-text-stroke: 0.65px #431407;
+        text-shadow:
+          -1px -1px 0 #431407,
+          1px -1px 0 #431407,
+          -1px 1px 0 #431407,
+          1px 1px 0 #431407;
+      }
+
+      @keyframes marquee-scroll {
+        0% {
+          transform: translate3d(0, 0, 0);
+        }
+        100% {
+          transform: translate3d(-50%, 0, 0);
+        }
+      }
+
+      /* =================================================================
+         2. THREE-ZONE TOP BAR CONTRACT
+         ================================================================= */
+      .site-header {
+        position: sticky;
+        top: var(--bar-height);
+        z-index: 60;
+        height: var(--header-height);
+        background: rgba(248, 247, 244, 0.92);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .header-inner {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+      }
+
+      .brand-wordmark {
+        font-family: 'Outfit', sans-serif;
+        font-weight: 800;
+        font-size: 1.25rem;
+        letter-spacing: -0.02em;
+        color: var(--ink-primary);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 26px;
+      }
+
+      .nav-link {
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--ink-secondary);
+        white-space: nowrap;
+        flex-shrink: 0;
+        padding: 4px 0;
+        position: relative;
+        transition: color 160ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .nav-link::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 1.5px;
+        background: var(--ink-primary);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .nav-link:hover {
+        color: var(--ink-primary);
+      }
+
+      .nav-link:hover::after {
+        transform: scaleX(1);
+      }
+
+      .header-cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 9px 18px;
+        background: var(--ink-primary);
+        color: #ffffff;
+        border-radius: var(--radius-sm);
+        font-size: 0.8125rem;
+        font-weight: 600;
+        white-space: nowrap;
+        flex-shrink: 0;
+        min-height: 40px;
+        transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), background-color 160ms ease;
+      }
+
+      .header-cta:hover {
+        background: #232836;
+        transform: translateY(-1px);
+      }
+
+      .mobile-menu-btn {
+        display: none;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        border: 1px solid var(--border-hairline);
+        background: var(--bg-surface);
+        border-radius: var(--radius-sm);
+        color: var(--ink-primary);
+      }
+
+      .mobile-drawer {
+        display: none;
+        position: fixed;
+        top: calc(var(--bar-height) + var(--header-height));
+        left: 0;
+        right: 0;
+        background: var(--bg-surface);
+        border-bottom: 1px solid var(--border-strong);
+        padding: 16px 24px 20px;
+        z-index: 59;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+      }
+
+      .mobile-drawer.open {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .mobile-drawer a {
+        padding: 10px 4px;
+        font-weight: 600;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      /* =================================================================
+         3. HERO & BUSINESS OVERVIEW SPLIT
+         ================================================================= */
+      .hero-section {
+        padding: 44px 0 36px;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.08fr 0.92fr;
+        gap: 36px;
+        align-items: stretch;
+      }
+
+      .hero-copy-card {
+        background: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-lg);
+        padding: 36px;
+        box-shadow: var(--shadow-card);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .meta-line {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        color: var(--ink-secondary);
+      }
+
+      .meta-line .open-text {
+        color: var(--accent-emerald);
+      }
+
+      .meta-line .rating-text {
+        color: var(--accent-amber);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .hero-title {
+        margin: 12px 0 14px;
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: clamp(2.15rem, 3.6vw, 3.25rem);
+        line-height: 1.12;
+        letter-spacing: -0.02em;
+        color: var(--ink-primary);
+        text-wrap: balance;
+      }
+
+      .hero-desc {
+        margin: 0;
+        font-size: 1rem;
+        color: var(--ink-secondary);
+        max-width: 58ch;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 8px;
+      }
+
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 12px 22px;
+        background: var(--ink-primary);
+        color: #ffffff;
+        border: 1px solid var(--ink-primary);
+        border-radius: var(--radius-sm);
+        font-size: 0.875rem;
+        font-weight: 600;
+        min-height: 44px;
+        white-space: nowrap;
+        transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), background-color 160ms ease;
+      }
+
+      .btn-primary:hover {
+        background: #252b3b;
+        transform: translateY(-1px);
+      }
+
+      .btn-accent {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 12px 22px;
+        background: var(--accent-emerald);
+        color: #ffffff;
+        border: 1px solid var(--accent-emerald);
+        border-radius: var(--radius-sm);
+        font-size: 0.875rem;
+        font-weight: 600;
+        min-height: 44px;
+        white-space: nowrap;
+        transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), background-color 160ms ease;
+      }
+
+      .btn-accent:hover {
+        background: #0c4128;
+        transform: translateY(-1px);
+      }
+
+      .btn-outline {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 10px 18px;
+        background: var(--bg-canvas);
+        color: var(--ink-primary);
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-sm);
+        font-size: 0.8125rem;
+        font-weight: 600;
+        min-height: 42px;
+        white-space: nowrap;
+        transition: background-color 150ms ease, transform 150ms ease;
+      }
+
+      .btn-outline:hover {
+        background: var(--bg-stone);
+        transform: translateY(-1px);
+      }
+
+      .gbp-strip {
+        padding-top: 20px;
+        border-top: 1px solid var(--border-hairline);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      /* Hero Featured Photo Frame */
+      .hero-visual-frame {
+        position: relative;
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        background: var(--bg-dark);
+        border: 1px solid var(--border-hairline);
+        box-shadow: var(--shadow-card);
+        min-height: 420px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+      }
+
+      .hero-visual-img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: opacity 400ms ease, transform 600ms ease;
+      }
+
+      .hero-visual-fallback {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 28px;
+        text-align: center;
+        background:
+          radial-gradient(circle at 25% 25%, rgba(217, 119, 6, 0.25), transparent 55%),
+          linear-gradient(135deg, #151924 0%, #232a3b 100%);
+        color: #f8f7f4;
+      }
+
+      .hero-visual-scrim {
+        position: relative;
+        z-index: 2;
+        padding: 28px;
+        background: linear-gradient(to top, rgba(14, 17, 24, 0.92) 0%, rgba(14, 17, 24, 0.55) 60%, transparent 100%);
+        color: #ffffff;
+      }
+
+      .hero-visual-headline {
+        margin: 6px 0 6px;
+        font-family: 'Outfit', sans-serif;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #fcd34d;
+        -webkit-text-stroke: 0.6px #090b10;
+        text-shadow: -1px -1px 0 #090b10, 1px -1px 0 #090b10, -1px 1px 0 #090b10, 1px 1px 0 #090b10;
+      }
+
+      .hero-visual-sub {
+        margin: 0;
+        font-size: 0.875rem;
+        color: rgba(255, 255, 255, 0.88);
+      }
+
+      /* 4-Column Proof Strip Below Hero Split */
+      .kpi-strip {
+        margin-top: 24px;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .kpi-item {
+        background: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-md);
+        padding: 18px 20px;
+      }
+
+      .kpi-value {
+        font-family: 'Outfit', sans-serif;
+        font-size: 1.375rem;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        color: var(--ink-primary);
+      }
+
+      .kpi-label {
+        margin-top: 2px;
+        font-size: 0.8125rem;
+        color: var(--ink-secondary);
+      }
+
+      /* =================================================================
+         4. SECTION HEADERS
+         ================================================================= */
+      .section-block {
+        padding: 56px 0;
+      }
+
+      .section-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 20px;
+        margin-bottom: 28px;
+      }
+
+      .section-kicker {
+        font-size: 0.8125rem;
+        font-weight: 600;
+        color: var(--accent-amber);
+        margin-bottom: 6px;
+      }
+
+      .section-title {
+        margin: 0;
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: clamp(1.65rem, 2.5vw, 2.25rem);
+        line-height: 1.18;
+        color: var(--ink-primary);
+        text-wrap: balance;
+      }
+
+      .section-sub {
+        margin: 6px 0 0;
+        font-size: 0.9375rem;
+        color: var(--ink-secondary);
+        max-width: 60ch;
+      }
+
+      /* =================================================================
+         5. GOOGLE DRIVE 5-PHOTO SLIDES WITH ANNOUNCEMENT & OUTLINED TYPE
+         ================================================================= */
+      .slider-shell {
+        background: var(--bg-dark);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: var(--shadow-card);
+      }
+
+      .slider-viewport {
+        position: relative;
+        aspect-ratio: 16 / 9;
+        max-height: 540px;
+        width: 100%;
+        overflow: hidden;
+        background: #12151e;
+      }
+
+      .slide-item {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 420ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .slide-item.active {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .slide-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .slide-fallback {
+        position: absolute;
+        inset: 0;
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 32px;
+        text-align: center;
+        background:
+          radial-gradient(circle at 20% 25%, rgba(251, 191, 36, 0.18), transparent 45%),
+          radial-gradient(circle at 80% 75%, rgba(16, 185, 129, 0.15), transparent 45%),
+          linear-gradient(135deg, #121621 0%, #1f2636 100%);
+        color: #ffffff;
+      }
+
+      .slide-fallback.visible {
+        display: flex;
+      }
+
+      .slide-scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          rgba(10, 12, 18, 0.92) 0%,
+          rgba(10, 12, 18, 0.48) 45%,
+          rgba(10, 12, 18, 0.2) 100%
+        );
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 24px 28px 54px;
+      }
+
+      .slide-top-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .slide-counter {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.78rem;
+        color: #f8fafc;
+        background: rgba(15, 18, 25, 0.65);
+        padding: 5px 10px;
+        border-radius: 6px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+      }
+
+      .slide-drive-link {
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: #fde68a;
+        background: rgba(15, 18, 25, 0.65);
+        padding: 6px 12px;
+        border-radius: 6px;
+        border: 1px solid rgba(253, 230, 138, 0.3);
+        transition: background-color 150ms ease;
+      }
+
+      .slide-drive-link:hover {
+        background: rgba(15, 18, 25, 0.9);
+      }
+
+      .slide-text-block {
+        max-width: 760px;
+      }
+
+      /* Distinct multi-font, multi-size, multi-color outlined slide headings */
+      .slide-heading-0 {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: clamp(1.5rem, 3vw, 2.5rem);
+        font-weight: 700;
+        color: #fcd34d;
+        -webkit-text-stroke: 1px #090b10;
+        text-shadow: -1.5px -1.5px 0 #090b10, 1.5px -1.5px 0 #090b10, -1.5px 1.5px 0 #090b10, 1.5px 1.5px 0 #090b10;
+        margin: 0 0 8px;
+      }
+
+      .slide-heading-1 {
+        font-family: 'Oswald', sans-serif;
+        font-size: clamp(1.6rem, 3.1vw, 2.6rem);
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        color: #6ee7b7;
+        -webkit-text-stroke: 1px #022c22;
+        text-shadow: -1.5px -1.5px 0 #022c22, 1.5px -1.5px 0 #022c22, -1.5px 1.5px 0 #022c22, 1.5px 1.5px 0 #022c22;
+        margin: 0 0 8px;
+      }
+
+      .slide-heading-2 {
+        font-family: 'Outfit', sans-serif;
+        font-size: clamp(1.5rem, 2.9vw, 2.4rem);
+        font-weight: 800;
+        color: #93c5fd;
+        -webkit-text-stroke: 1px #0f172a;
+        text-shadow: -1.5px -1.5px 0 #0f172a, 1.5px -1.5px 0 #0f172a, -1.5px 1.5px 0 #0f172a, 1.5px 1.5px 0 #0f172a;
+        margin: 0 0 8px;
+      }
+
+      .slide-heading-3 {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-style: italic;
+        font-size: clamp(1.55rem, 3vw, 2.45rem);
+        font-weight: 700;
+        color: #fda4af;
+        -webkit-text-stroke: 1px #4c0519;
+        text-shadow: -1.5px -1.5px 0 #4c0519, 1.5px -1.5px 0 #4c0519, -1.5px 1.5px 0 #4c0519, 1.5px 1.5px 0 #4c0519;
+        margin: 0 0 8px;
+      }
+
+      .slide-heading-4 {
+        font-family: 'Oswald', sans-serif;
+        font-size: clamp(1.6rem, 3vw, 2.55rem);
+        font-weight: 700;
+        color: #fdba74;
+        -webkit-text-stroke: 1px #431407;
+        text-shadow: -1.5px -1.5px 0 #431407, 1.5px -1.5px 0 #431407, -1.5px 1.5px 0 #431407, 1.5px 1.5px 0 #431407;
+        margin: 0 0 8px;
+      }
+
+      .slide-sub-copy {
+        margin: 0;
+        font-size: 0.95rem;
+        color: #f1f5f9;
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+      }
+
+      /* In-Slide Moveable Announcement Ribbon */
+      .slide-ribbon {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 36px;
+        background: rgba(12, 15, 22, 0.88);
+        border-top: 1px solid rgba(255, 255, 255, 0.14);
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+        z-index: 4;
+      }
+
+      .slide-ribbon-track {
+        display: flex;
+        align-items: center;
+        width: max-content;
+        animation: marquee-scroll 26s linear infinite;
+      }
+
+      .slide-nav-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 5;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        background: rgba(15, 18, 25, 0.72);
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 150ms ease, transform 150ms ease;
+      }
+
+      .slide-nav-btn:hover {
+        background: rgba(15, 18, 25, 0.95);
+        transform: translateY(-50%) scale(1.05);
+      }
+
+      .slide-nav-prev {
+        left: 16px;
+      }
+
+      .slide-nav-next {
+        right: 16px;
+      }
+
+      .slider-controls-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 14px 20px;
+        background: var(--bg-dark-elevated);
+        color: #e2e8f0;
+      }
+
+      .slide-thumbs {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .slide-thumb-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 12px;
+        border-radius: var(--radius-sm);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.05);
+        color: #cbd5e1;
+        font-size: 0.8125rem;
+        font-weight: 500;
+        min-height: 40px;
+        transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+      }
+
+      .slide-thumb-btn.active {
+        background: #ffffff;
+        color: var(--ink-primary);
+        border-color: #ffffff;
+        font-weight: 600;
+      }
+
+      /* =================================================================
+         6. PRICE-FREE WHOLESALE CATALOGUE & PDF SECTION
+         ================================================================= */
+      .pdf-banner {
+        background: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-lg);
+        padding: 28px 32px;
+        box-shadow: var(--shadow-card);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 28px;
+      }
+
+      .pdf-banner-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .pdf-viewer-wrap {
+        display: none;
+        background: var(--bg-surface);
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        margin-bottom: 28px;
+        box-shadow: var(--shadow-card);
+      }
+
+      .pdf-viewer-wrap.open {
+        display: block;
+      }
+
+      .pdf-viewer-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 20px;
+        background: var(--bg-stone);
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .pdf-object {
+        width: 100%;
+        height: 620px;
+        border: 0;
+        display: block;
+      }
+
+      /* Filter & Search Bar */
+      .catalogue-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+
+      .filter-tabs {
+        display: inline-flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        padding: 4px;
+        background: var(--bg-stone);
+        border-radius: 10px;
+        border: 1px solid var(--border-hairline);
+      }
+
+      .filter-tab {
+        padding: 8px 14px;
+        border: 0;
+        border-radius: 7px;
+        background: transparent;
+        color: var(--ink-secondary);
+        font-size: 0.8125rem;
+        font-weight: 600;
+        white-space: nowrap;
+        min-height: 36px;
+        transition: background-color 150ms ease, color 150ms ease;
+      }
+
+      .filter-tab.active {
+        background: var(--bg-surface);
+        color: var(--ink-primary);
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+      }
+
+      .search-box {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--bg-surface);
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-sm);
+        padding: 0 14px;
+        min-height: 42px;
+        min-width: 260px;
+      }
+
+      .search-box input {
+        border: 0;
+        background: transparent;
+        outline: none;
+        width: 100%;
+        font: inherit;
+        font-size: 0.875rem;
+        color: var(--ink-primary);
+      }
+
+      /* 3-Column Product Grid */
+      .catalogue-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+      }
+
+      .design-card {
+        background: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms ease;
+      }
+
+      .design-card:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-card);
+      }
+
+      .swatch-stage {
+        position: relative;
+        aspect-ratio: 4 / 3;
+        background: var(--bg-stone);
+        border-bottom: 1px solid var(--border-hairline);
+        overflow: hidden;
+      }
+
+      .swatch-stage svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      .design-no-label {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        background: rgba(255, 255, 255, 0.94);
+        color: var(--ink-primary);
+        padding: 4px 10px;
+        border-radius: 6px;
+        border: 1px solid rgba(20, 23, 32, 0.12);
+      }
+
+      .card-body {
+        padding: 18px 20px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        flex: 1;
+      }
+
+      .card-meta-text {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--ink-muted);
+      }
+
+      .card-title {
+        margin: 0;
+        font-family: 'Outfit', sans-serif;
+        font-size: 1.0625rem;
+        font-weight: 600;
+        color: var(--ink-primary);
+      }
+
+      .card-rate-note {
+        margin: 0;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--accent-emerald);
+      }
+
+      .card-actions {
+        margin-top: auto;
+        padding-top: 12px;
+        display: flex;
+        gap: 8px;
+      }
+
+      .card-btn {
+        flex: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 8px 12px;
+        border-radius: var(--radius-sm);
+        font-size: 0.8125rem;
+        font-weight: 600;
+        min-height: 38px;
+        white-space: nowrap;
+        border: 1px solid var(--border-strong);
+        background: var(--bg-canvas);
+        color: var(--ink-primary);
+        transition: background-color 150ms ease;
+      }
+
+      .card-btn:hover {
+        background: var(--bg-stone);
+      }
+
+      .card-btn.selected {
+        background: var(--ink-primary);
+        color: #ffffff;
+        border-color: var(--ink-primary);
+      }
+
+      .enquiry-tray {
+        position: sticky;
+        bottom: 16px;
+        z-index: 45;
+        margin-top: 24px;
+        background: var(--bg-dark);
+        color: #ffffff;
+        border-radius: var(--radius-md);
+        padding: 14px 20px;
+        display: none;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        box-shadow: 0 18px 40px rgba(15, 18, 25, 0.25);
+      }
+
+      .enquiry-tray.visible {
+        display: flex;
+        flex-wrap: wrap;
+      }
+
+      /* =================================================================
+         7. SERVICES & REVIEWS SECTION
+         ================================================================= */
+      .two-col-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+      }
+
+      .service-card {
+        background: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-md);
+        padding: 28px;
+      }
+
+      .service-title {
+        margin: 0 0 8px;
+        font-family: 'Outfit', sans-serif;
+        font-size: 1.25rem;
+        font-weight: 700;
+      }
+
+      .reviews-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+      }
+
+      .review-card {
+        background: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-md);
+        padding: 26px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .review-stars {
+        color: #d97706;
+        font-size: 1rem;
+        letter-spacing: 0.08em;
+      }
+
+      .review-quote {
+        margin: 0;
+        font-size: 0.96rem;
+        color: var(--ink-primary);
+      }
+
+      .review-author {
+        font-size: 0.8125rem;
+        color: var(--ink-muted);
+      }
+
+      /* =================================================================
+         8. CONTACT, DIRECTIONS & SAFE WHOLESALE ENQUIRY FORM
+         ================================================================= */
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+        align-items: stretch;
+      }
+
+      .contact-panel {
+        background: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-lg);
+        padding: 32px;
+        box-shadow: var(--shadow-card);
+      }
+
+      .info-list {
+        margin: 20px 0 24px;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .info-row {
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .info-label {
+        display: block;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--ink-muted);
+        margin-bottom: 3px;
+      }
+
+      .info-val {
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: var(--ink-primary);
+      }
+
+      .form-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        margin-top: 18px;
+      }
+
+      .field-group label {
+        display: block;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        margin-bottom: 5px;
+        color: var(--ink-primary);
+      }
+
+      .field-group input,
+      .field-group select,
+      .field-group textarea {
+        width: 100%;
+        padding: 10px 14px;
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-sm);
+        background: var(--bg-canvas);
+        font: inherit;
+        font-size: 0.9rem;
+        color: var(--ink-primary);
+      }
+
+      .form-feedback {
+        font-size: 0.85rem;
+        font-weight: 600;
+        min-height: 20px;
+      }
+
+      /* Toast Notice */
+      .toast-notice {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        z-index: 90;
+        background: var(--ink-primary);
+        color: #ffffff;
+        padding: 12px 18px;
+        border-radius: var(--radius-sm);
+        font-size: 0.875rem;
+        font-weight: 500;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+        opacity: 0;
+        transform: translateY(10px);
+        pointer-events: none;
+        transition: opacity 180ms ease, transform 180ms ease;
+      }
+
+      .toast-notice.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Footer */
+      .site-footer {
+        border-top: 1px solid var(--border-hairline);
+        background: var(--bg-surface);
+        padding: 28px 0;
+        margin-top: 24px;
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        font-size: 0.8125rem;
+        color: var(--ink-secondary);
+      }
+
+      /* Responsive Rules */
+      @media (max-width: 1024px) {
+        .hero-grid,
+        .contact-grid {
+          grid-template-columns: 1fr;
+        }
+        .catalogue-grid,
+        .reviews-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .kpi-strip {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 768px) {
+        :root {
+          --bar-height: 38px;
+          --header-height: 56px;
+        }
+        .nav-links,
+        .header-cta {
+          display: none;
+        }
+        .mobile-menu-btn {
+          display: inline-flex;
+        }
+        .hero-copy-card,
+        .contact-panel,
+        .pdf-banner {
+          padding: 22px;
+        }
+        .catalogue-grid,
+        .reviews-grid,
+        .two-col-grid {
+          grid-template-columns: 1fr;
+        }
+        .slider-viewport {
+          aspect-ratio: 4 / 3;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .announcement-track,
+        .slide-ribbon-track {
+          animation: none;
+        }
+        * {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+
+      @media print {
+        .announcement-bar,
+        .site-header,
+        .slider-shell,
+        .catalogue-toolbar,
+        .enquiry-tray,
+        .pdf-banner-actions,
+        .form-stack,
+        .gbp-strip {
+          display: none !important;
+        }
+        body {
+          padding-top: 0;
+          background: #ffffff;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ===================================================================
+         FIXED ANNOUNCEMENT BAR (Moveable Text, Multi-Font, Multi-Size, Multi-Color + Outline)
+         =================================================================== -->
+    <div class="announcement-bar" role="region" aria-label="PSM MART Wholesale Announcements">
+      <div class="announcement-track">
+        <div class="announcement-group">
+          <span class="ann-f1">PSM MART</span>
+          <span class="marquee-sep" aria-hidden="true">✦</span>
+          <span class="ann-f2">CLOTHING WHOLESALE MARKETPLACE</span>
+          <span class="marquee-sep" aria-hidden="true">·</span>
+          <span class="ann-f3">★ 5.0 GOOGLE RATING (28 REVIEWS)</span>
+          <span class="marquee-sep" aria-hidden="true">·</span>
+          <span class="ann-f4">Near Kelawali Masjid, Jamalpur, Ahmedabad</span>
+          <span class="marquee-sep" aria-hidden="true">·</span>
+          <span class="ann-f5">OPEN DAILY · CLOSES 9:00 PM</span>
+          <span class="marquee-sep" aria-hidden="true">·</span>
+          <span class="ann-f6">MEN'S CASUAL WEAR · PRICE-FREE CATALOGUE PDF</span>
+          <span class="marquee-sep" aria-hidden="true">·</span>
+          <span class="ann-f2">WHATSAPP +91 8866300736</span>
+        </div>
+        <div class="announcement-group" aria-hidden="true">
+          <span class="ann-f1">PSM MART</span>
+          <span class="marquee-sep">✦</span>
+          <span class="ann-f2">CLOTHING WHOLESALE MARKETPLACE</span>
+          <span class="marquee-sep">·</span>
+          <span class="ann-f3">★ 5.0 GOOGLE RATING (28 REVIEWS)</span>
+          <span class="marquee-sep">·</span>
+          <span class="ann-f4">Near Kelawali Masjid, Jamalpur, Ahmedabad</span>
+          <span class="marquee-sep">·</span>
+          <span class="ann-f5">OPEN DAILY · CLOSES 9:00 PM</span>
+          <span class="marquee-sep">·</span>
+          <span class="ann-f6">MEN'S CASUAL WEAR · PRICE-FREE CATALOGUE PDF</span>
+          <span class="marquee-sep">·</span>
+          <span class="ann-f2">WHATSAPP +91 8866300736</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         THREE-ZONE STICKY HEADER
+         =================================================================== -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#overview" class="brand-wordmark">PSM MART</a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#overview" class="nav-link">Overview</a>
+          <a href="#slides" class="nav-link">Photos</a>
+          <a href="#catalogue" class="nav-link">Catalogue</a>
+          <a href="#reviews" class="nav-link">Reviews</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </nav>
+
+        <a
+          href="https://wa.me/918866300736?text=Hello%20PSM%20MART%2C%20I%20would%20like%20to%20enquire%20about%20your%20wholesale%20shirt%20catalogue."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="header-cta"
+        >
+          WhatsApp
+        </a>
+
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobileMenuToggle"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+          aria-label="Open navigation menu"
+        >
+          ☰
+        </button>
+      </div>
+    </header>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#overview" class="mobile-nav-link">Overview</a>
+      <a href="#slides" class="mobile-nav-link">Photos &amp; Slides</a>
+      <a href="#catalogue" class="mobile-nav-link">Wholesale Catalogue</a>
+      <a href="#reviews" class="mobile-nav-link">Customer Reviews</a>
+      <a href="#contact" class="mobile-nav-link">Location &amp; Contact</a>
+      <a
+        href="https://wa.me/918866300736?text=Hello%20PSM%20MART%2C%20please%20share%20wholesale%20details."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-accent"
+      >
+        Message on WhatsApp
+      </a>
+    </div>
+
+    <main>
+      <!-- =================================================================
+           HERO & GOOGLE BUSINESS OVERVIEW
+           ================================================================= -->
+      <section id="overview" class="hero-section">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-copy-card">
+              <div>
+                <div class="meta-line">
+                  <span>Clothing Wholesale Marketplace</span>
+                  <span aria-hidden="true">·</span>
+                  <span class="open-text">Open · Closes 9 PM</span>
+                  <span aria-hidden="true">·</span>
+                  <span class="rating-text">★ 5.0 (28 Reviews)</span>
+                </div>
+
+                <h1 class="hero-title">Wholesale Men's Casual Shirts from Jamalpur, Ahmedabad</h1>
+
+                <p class="hero-desc">
+                  Located near Kelawali Masjid, Jamalpur, PSM MART supplies retail showrooms and garment traders with
+                  quality-checked Azlon, Nakoda, Magic Boy, and Lion Force casual shirts. Browse our photo slides and
+                  download the complete price-free catalogue PDF for your clients.
+                </p>
+
+                <div class="hero-actions">
+                  <a
+                    href="/assets/aistudio/Shirt_b83f1655.pdf"
+                    download="PSM-MART-Wholesale-Catalogue.pdf"
+                    class="btn-primary"
+                  >
+                    Download Catalogue PDF (No Price)
+                  </a>
+                  <a
+                    href="https://wa.me/918866300736?text=Hello%20PSM%20MART%2C%20please%20share%20wholesale%20rates%20for%20your%20shirt%20catalogue."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-accent"
+                  >
+                    WhatsApp +91 8866300736
+                  </a>
+                </div>
+              </div>
+
+              <!-- Functional Google Business Profile Action Strip -->
+              <div class="gbp-strip" aria-label="Business quick actions">
+                <a href="tel:+918866300736" class="btn-outline">Call Now</a>
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=PSM+MART+Near+Kelawali+Masjid+Jamalpur+Ahmedabad+Gujarat"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-outline"
+                >
+                  Directions
+                </a>
+                <button type="button" id="shareProfileBtn" class="btn-outline">Share Store</button>
+                <button type="button" id="saveCardBtn" class="btn-outline">Save Contact (.vcf)</button>
+              </div>
+            </div>
+
+            <!-- Right Hero Visual Frame (Synced with Drive Photo #1) -->
+            <div class="hero-visual-frame">
+              <img
+                id="heroFeaturedImg"
+                class="hero-visual-img"
+                src="https://drive.google.com/thumbnail?id=1XO6dMJ810ynK3r6OrhSbx3Q9UhfWzLKT&sz=w1600"
+                alt="PSM MART Wholesale Men's Casual Shirts Collection in Jamalpur, Ahmedabad"
+                referrerpolicy="no-referrer"
+              />
+              <div class="hero-visual-fallback" id="heroVisualFallback" style="display: none;">
+                <span class="ann-f1">PSM MART</span>
+                <p style="margin: 10px 0 14px; color: #cbd5e1; max-width: 34ch;">
+                  Men's Clothing &amp; Casual Wear Wholesale Marketplace · Jamalpur, Ahmedabad
+                </p>
+                <a
+                  href="https://drive.google.com/file/d/1XO6dMJ810ynK3r6OrhSbx3Q9UhfWzLKT/view?usp=drivesdk"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="slide-drive-link"
+                >
+                  Open Photo in Google Drive
+                </a>
+              </div>
+              <div class="hero-visual-scrim">
+                <div class="meta-line" style="color: #e2e8f0;">
+                  <span>Jamalpur Wholesale Hub</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Near Kelawali Masjid</span>
+                </div>
+                <h2 class="hero-visual-headline">Casual Wear &amp; Men's Clothing</h2>
+                <p class="hero-visual-sub">55 Shirt Designs · Checks, Prints, Linen Stripes &amp; 18-Shade Solids</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4-Column Business Proof Strip -->
+          <div class="kpi-strip">
+            <div class="kpi-item">
+              <div class="kpi-value">5.0 ★</div>
+              <div class="kpi-label">28 Verified Customer Reviews</div>
+            </div>
+            <div class="kpi-item">
+              <div class="kpi-value">Open · 9 PM</div>
+              <div class="kpi-label">Daily Wholesale Marketplace Hours</div>
+            </div>
+            <div class="kpi-item">
+              <div class="kpi-value">55 Designs</div>
+              <div class="kpi-label">Curated Casual Shirt Assortments</div>
+            </div>
+            <div class="kpi-item">
+              <div class="kpi-value">Zero Price PDF</div>
+              <div class="kpi-label">Share-Ready Retail Lookbook</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           5-IMAGE GOOGLE DRIVE SLIDESHOW WITH MOVEABLE ANNOUNCEMENT RIBBON
+           ================================================================= -->
+      <section id="slides" class="section-block">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-kicker">Store &amp; Collection Gallery</div>
+              <h2 class="section-title">Featured Slideshow &amp; Live Announcements</h2>
+              <p class="section-sub">
+                Browse all 5 store showcase photos from Google Drive with outlined multi-style typography and a live
+                moveable announcement strip.
+              </p>
+            </div>
+            <button type="button" id="toggleAutoSlideBtn" class="btn-outline">Pause Slides</button>
+          </div>
+
+          <div class="slider-shell">
+            <div class="slider-viewport" id="sliderViewport">
+              <!-- Slide 1 -->
+              <div class="slide-item active" data-slide="0">
+                <img
+                  class="slide-img"
+                  data-drive-id="1XO6dMJ810ynK3r6OrhSbx3Q9UhfWzLKT"
+                  src="https://drive.google.com/thumbnail?id=1XO6dMJ810ynK3r6OrhSbx3Q9UhfWzLKT&sz=w1600"
+                  alt="PSM MART Wholesale Showcase Photo 1"
+                  referrerpolicy="no-referrer"
+                />
+                <div class="slide-fallback">
+                  <h3 class="slide-heading-0">PSM MART · Wholesale Apparel</h3>
+                  <p class="slide-sub-copy">Click below to view original showcase image on Google Drive.</p>
+                </div>
+                <div class="slide-scrim">
+                  <div class="slide-top-meta">
+                    <span class="slide-counter">SLIDE 01 / 05</span>
+                    <a
+                      href="https://drive.google.com/file/d/1XO6dMJ810ynK3r6OrhSbx3Q9UhfWzLKT/view?usp=drivesdk"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="slide-drive-link"
+                    >
+                      Open Drive Photo ↗
+                    </a>
+                  </div>
+                  <div class="slide-text-block">
+                    <h3 class="slide-heading-0">PSM MART · Heritage Wholesale Hub</h3>
+                    <p class="slide-sub-copy">
+                      Quality-assured Men's Clothing &amp; Casual Wear near Kelawali Masjid, Jamalpur, Ahmedabad.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Slide 2 -->
+              <div class="slide-item" data-slide="1">
+                <img
+                  class="slide-img"
+                  data-drive-id="1VNxBHt2ir_tpjehTfUTL9YhkJsrveQKZ"
+                  src="https://drive.google.com/thumbnail?id=1VNxBHt2ir_tpjehTfUTL9YhkJsrveQKZ&sz=w1600"
+                  alt="PSM MART Wholesale Showcase Photo 2"
+                  referrerpolicy="no-referrer"
+                />
+                <div class="slide-fallback">
+                  <h3 class="slide-heading-1">MEN'S CASUAL SHIRTS COLLECTION</h3>
+                  <p class="slide-sub-copy">Click below to view original showcase image on Google Drive.</p>
+                </div>
+                <div class="slide-scrim">
+                  <div class="slide-top-meta">
+                    <span class="slide-counter">SLIDE 02 / 05</span>
+                    <a
+                      href="https://drive.google.com/file/d/1VNxBHt2ir_tpjehTfUTL9YhkJsrveQKZ/view?usp=drivesdk"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="slide-drive-link"
+                    >
+                      Open Drive Photo ↗
+                    </a>
+                  </div>
+                  <div class="slide-text-block">
+                    <h3 class="slide-heading-1">MEN'S CASUAL WEAR · FRESH STOCK</h3>
+                    <p class="slide-sub-copy">
+                      Curated Checks, Micro Prints, and Linen Stripes ready for bulk wholesale dispatch.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Slide 3 -->
+              <div class="slide-item" data-slide="2">
+                <img
+                  class="slide-img"
+                  data-drive-id="1HPbN2peSx_v-mM_z-3BCEqDgfAoaVEfc"
+                  src="https://drive.google.com/thumbnail?id=1HPbN2peSx_v-mM_z-3BCEqDgfAoaVEfc&sz=w1600"
+                  alt="PSM MART Wholesale Showcase Photo 3"
+                  referrerpolicy="no-referrer"
+                />
+                <div class="slide-fallback">
+                  <h3 class="slide-heading-2">5.0 ★ Rated Wholesale Service</h3>
+                  <p class="slide-sub-copy">Click below to view original showcase image on Google Drive.</p>
+                </div>
+                <div class="slide-scrim">
+                  <div class="slide-top-meta">
+                    <span class="slide-counter">SLIDE 03 / 05</span>
+                    <a
+                      href="https://drive.google.com/file/d/1HPbN2peSx_v-mM_z-3BCEqDgfAoaVEfc/view?usp=drivesdk"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="slide-drive-link"
+                    >
+                      Open Drive Photo ↗
+                    </a>
+                  </div>
+                  <div class="slide-text-block">
+                    <h3 class="slide-heading-2">5.0 ★ Rating · Trusted by 28+ Retailers</h3>
+                    <p class="slide-sub-copy">
+                      Praised across Ahmedabad for fabric grade, courteous staff behaviour, and wholesale value.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Slide 4 -->
+              <div class="slide-item" data-slide="3">
+                <img
+                  class="slide-img"
+                  data-drive-id="1PnqwnqwoXSsYNbswJzk8yeDShXN74ij0"
+                  src="https://drive.google.com/thumbnail?id=1PnqwnqwoXSsYNbswJzk8yeDShXN74ij0&sz=w1600"
+                  alt="PSM MART Wholesale Showcase Photo 4"
+                  referrerpolicy="no-referrer"
+                />
+                <div class="slide-fallback">
+                  <h3 class="slide-heading-3">Price-Free Trade Lookbook</h3>
+                  <p class="slide-sub-copy">Click below to view original showcase image on Google Drive.</p>
+                </div>
+                <div class="slide-scrim">
+                  <div class="slide-top-meta">
+                    <span class="slide-counter">SLIDE 04 / 05</span>
+                    <a
+                      href="https://drive.google.com/file/d/1PnqwnqwoXSsYNbswJzk8yeDShXN74ij0/view?usp=drivesdk"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="slide-drive-link"
+                    >
+                      Open Drive Photo ↗
+                    </a>
+                  </div>
+                  <div class="slide-text-block">
+                    <h3 class="slide-heading-3">Shareable Catalogue · Zero Price Display</h3>
+                    <p class="slide-sub-copy">
+                      Download our clean wholesale PDF catalogue and forward designs to your customers effortlessly.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Slide 5 -->
+              <div class="slide-item" data-slide="4">
+                <img
+                  class="slide-img"
+                  data-drive-id="1P1RyEC33JmBbrvzBx8ojOefFznrBILK2"
+                  src="https://drive.google.com/thumbnail?id=1P1RyEC33JmBbrvzBx8ojOefFznrBILK2&sz=w1600"
+                  alt="PSM MART Wholesale Showcase Photo 5"
+                  referrerpolicy="no-referrer"
+                />
+                <div class="slide-fallback">
+                  <h3 class="slide-heading-4">VISIT US · OPEN TILL 9:00 PM</h3>
+                  <p class="slide-sub-copy">Click below to view original showcase image on Google Drive.</p>
+                </div>
+                <div class="slide-scrim">
+                  <div class="slide-top-meta">
+                    <span class="slide-counter">SLIDE 05 / 05</span>
+                    <a
+                      href="https://drive.google.com/file/d/1P1RyEC33JmBbrvzBx8ojOefFznrBILK2/view?usp=drivesdk"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="slide-drive-link"
+                    >
+                      Open Drive Photo ↗
+                    </a>
+                  </div>
+                  <div class="slide-text-block">
+                    <h3 class="slide-heading-4">DIRECT WHOLESALE ENQUIRY · +91 8866300736</h3>
+                    <p class="slide-sub-copy">
+                      Visit Near Kelawali Masjid, Jamalpur, Ahmedabad or request lot availability on WhatsApp.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Prev / Next Arrows -->
+              <button type="button" class="slide-nav-btn slide-nav-prev" id="prevSlideBtn" aria-label="Previous slide">
+                ‹
+              </button>
+              <button type="button" class="slide-nav-btn slide-nav-next" id="nextSlideBtn" aria-label="Next slide">
+                ›
+              </button>
+
+              <!-- Moveable Announcement Ribbon Inside Slides -->
+              <div class="slide-ribbon" aria-hidden="true">
+                <div class="slide-ribbon-track">
+                  <div class="announcement-group">
+                    <span class="ann-f6">NEW SEASON ARRIVALS</span>
+                    <span class="marquee-sep">·</span>
+                    <span class="ann-f1">Azlon &amp; Nakoda Shirts</span>
+                    <span class="marquee-sep">·</span>
+                    <span class="ann-f3">NO PRICE ON CATALOGUE</span>
+                    <span class="marquee-sep">·</span>
+                    <span class="ann-f4">Jamalpur Wholesale Market</span>
+                    <span class="marquee-sep">·</span>
+                    <span class="ann-f5">WHATSAPP: +91 8866300736</span>
+                  </div>
+                  <div class="announcement-group">
+                    <span class="ann-f6">NEW SEASON ARRIVALS</span>
+                    <span class="marquee-sep">·</span>
+                    <span class="ann-f1">Azlon &amp; Nakoda Shirts</span>
+                    <span class="marquee-sep">·</span>
+                    <span class="ann-f3">NO PRICE ON CATALOGUE</span>
+                    <span class="marquee-sep">·</span>
+                    <span class="ann-f4">Jamalpur Wholesale Market</span>
+                    <span class="marquee-sep">·</span>
+                    <span class="ann-f5">WHATSAPP: +91 8866300736</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide Thumbnails Bar -->
+            <div class="slider-controls-bar">
+              <div class="slide-thumbs" role="tablist" aria-label="Select slide photo">
+                <button type="button" class="slide-thumb-btn active" data-goto="0">01 · Storefront</button>
+                <button type="button" class="slide-thumb-btn" data-goto="1">02 · Casual Shirts</button>
+                <button type="button" class="slide-thumb-btn" data-goto="2">03 · Fabric Quality</button>
+                <button type="button" class="slide-thumb-btn" data-goto="3">04 · Lookbook</button>
+                <button type="button" class="slide-thumb-btn" data-goto="4">05 · Showroom</button>
+              </div>
+              <span style="font-size: 0.8rem; color: #94a3b8;">5 Google Drive Photos Linked</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           PRICE-FREE WHOLESALE CATALOGUE & PDF DOWNLOAD
+           ================================================================= -->
+      <section id="catalogue" class="section-block">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-kicker">Wholesale Lookbook (Without Price)</div>
+              <h2 class="section-title">Men's Shirt Catalogue Directory</h2>
+              <p class="section-sub">
+                Zero prices are shown publicly so retailers can share this catalogue directly with buyers. Select design
+                numbers below or download the complete 55-page PDF lookbook.
+              </p>
+            </div>
+          </div>
+
+          <!-- PDF Download & Inline Reader Banner -->
+          <div class="pdf-banner">
+            <div>
+              <div class="card-meta-text" style="color: var(--accent-amber);">
+                55-Page Lookbook · Azlon, Nakoda, Magic Boy &amp; Lion Force · Price on Enquiry
+              </div>
+              <h3 style="margin: 4px 0 4px; font-family: 'Outfit', sans-serif; font-size: 1.25rem;">
+                PSM MART Wholesale Shirt Catalogue PDF
+              </h3>
+              <p style="margin: 0; font-size: 0.875rem; color: var(--ink-secondary);">
+                Download the full shirt catalogue PDF or preview it right inside the page.
+              </p>
+            </div>
+            <div class="pdf-banner-actions">
+              <a
+                href="/assets/aistudio/Shirt_b83f1655.pdf"
+                download="PSM-MART-Wholesale-Catalogue.pdf"
+                class="btn-primary"
+              >
+                Download Catalogue PDF
+              </a>
+              <button type="button" id="togglePdfViewerBtn" class="btn-outline">Preview PDF Here</button>
+              <button type="button" id="printCatalogueBtn" class="btn-outline">Print Index</button>
+            </div>
+          </div>
+
+          <!-- Toggleable Embedded PDF Viewer -->
+          <div class="pdf-viewer-wrap" id="pdfViewerWrap">
+            <div class="pdf-viewer-toolbar">
+              <strong style="font-size: 0.875rem;">PSM MART — Shirt Lookbook PDF Preview</strong>
+              <button type="button" id="closePdfViewerBtn" class="btn-outline" style="min-height: 34px; padding: 4px 12px;">
+                Close Preview
+              </button>
+            </div>
+            <object
+              data="/assets/aistudio/Shirt_b83f1655.pdf#view=FitH"
+              type="application/pdf"
+              class="pdf-object"
+              aria-label="PSM MART Wholesale Shirt Catalogue PDF"
+            >
+              <div style="padding: 32px; text-align: center;">
+                <p style="margin-bottom: 14px;">Inline PDF preview is not supported in this browser view.</p>
+                <a
+                  href="/assets/aistudio/Shirt_b83f1655.pdf"
+                  download="PSM-MART-Wholesale-Catalogue.pdf"
+                  class="btn-primary"
+                >
+                  Download Catalogue PDF
+                </a>
+              </div>
+            </object>
+          </div>
+
+          <!-- Interactive Filter Tabs & Search -->
+          <div class="catalogue-toolbar">
+            <div class="filter-tabs" role="tablist" aria-label="Filter shirt designs by category">
+              <button type="button" class="filter-tab active" data-filter="all">All Designs (55)</button>
+              <button type="button" class="filter-tab" data-filter="checks">Checks</button>
+              <button type="button" class="filter-tab" data-filter="prints">Prints</button>
+              <button type="button" class="filter-tab" data-filter="stripes">Stripes</button>
+              <button type="button" class="filter-tab" data-filter="solids">Solids</button>
+            </div>
+
+            <div class="search-box">
+              <label for="designSearch" class="sr-only" style="position: absolute; width: 1px; height: 1px; overflow: hidden;">
+                Search Design Number
+              </label>
+              <span aria-hidden="true" style="color: var(--ink-muted);">⌕</span>
+              <input
+                type="search"
+                id="designSearch"
+                maxlength="40"
+                placeholder="Search D.No (e.g. 3184, 4828, 3168)..."
+                autocomplete="off"
+              />
+            </div>
+          </div>
+
+          <!-- 3-Column Price-Free Design Cards Container -->
+          <div class="catalogue-grid" id="catalogueGrid"></div>
+          <div id="catalogueExpandWrap" style="margin-top: 24px; text-align: center;">
+            <button type="button" id="toggleAllDesignsBtn" class="btn-outline">
+              Show All 55 Designs
+            </button>
+          </div>
+          <p id="emptyCatalogueMsg" style="display: none; text-align: center; padding: 36px; color: var(--ink-secondary);">
+            No matching shirt designs found. Try clearing your search or selecting "All Designs".
+          </p>
+
+          <!-- Sticky Wholesale Enquiry Tray -->
+          <div class="enquiry-tray" id="enquiryTray" aria-live="polite">
+            <div>
+              <strong id="trayCount">0 Designs Selected</strong>
+              <span id="trayList" style="display: block; font-size: 0.8125rem; color: #cbd5e1;"></span>
+            </div>
+            <div style="display: flex; gap: 10px; align-items: center;">
+              <button
+                type="button"
+                id="clearSelectionBtn"
+                class="btn-outline"
+                style="background: transparent; color: #e2e8f0; border-color: rgba(255,255,255,0.28);"
+              >
+                Clear
+              </button>
+              <a
+                href="#"
+                id="sendBatchWhatsappBtn"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-accent"
+              >
+                Request Wholesale Quote on WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SERVICES & CUSTOMER REVIEWS
+           ================================================================= -->
+      <section id="reviews" class="section-block" style="padding-top: 20px;">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-kicker">Services &amp; Social Proof</div>
+              <h2 class="section-title">Services &amp; 5.0 ★ Customer Reviews</h2>
+              <p class="section-sub">
+                Rated 5.0 out of 5 across 28 customer reviews on Google Business Profile for fabric quality and service.
+              </p>
+            </div>
+          </div>
+
+          <div class="two-col-grid" style="margin-bottom: 28px;">
+            <div class="service-card">
+              <div class="card-meta-text">01 · Wholesale Apparel</div>
+              <h3 class="service-title">Men's Clothing</h3>
+              <p style="margin: 0; color: var(--ink-secondary);">
+                Full wholesale size sets across tailored casual shirts, checks, micro-geometric prints, pinstripes, and
+                18-color plain assortments sourced for retail outlets.
+              </p>
+            </div>
+            <div class="service-card">
+              <div class="card-meta-text">02 · Everyday Retail Stock</div>
+              <h3 class="service-title">Casual Wear</h3>
+              <p style="margin: 0; color: var(--ink-secondary);">
+                Fast-moving breathable cotton, linen-blend, and twill casual wear curated for year-round store turnover
+                and competitive wholesale margins.
+              </p>
+            </div>
+          </div>
+
+          <div class="reviews-grid">
+            <article class="review-card">
+              <div>
+                <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                <p class="review-quote" style="margin-top: 12px;">
+                  “Quality of material is very good, I like the place and staff behaviour.”
+                </p>
+              </div>
+              <div class="review-author">Verified Google Review · Wholesale Buyer</div>
+            </article>
+
+            <article class="review-card">
+              <div>
+                <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                <p class="review-quote" style="margin-top: 12px;">
+                  “Amazing service and excellent price recommend to my friends!”
+                </p>
+              </div>
+              <div class="review-author">Verified Google Review · Repeat Client</div>
+            </article>
+
+            <article class="review-card">
+              <div>
+                <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                <p class="review-quote" style="margin-top: 12px;">
+                  “Quality merchandise at reasonable prices.”
+                </p>
+              </div>
+              <div class="review-author">Verified Google Review · Garment Retailer</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           LOCATION, HOURS & SAFE WHATSAPP ENQUIRY FORM
+           ================================================================= -->
+      <section id="contact" class="section-block">
+        <div class="container">
+          <div class="contact-grid">
+            <div class="contact-panel">
+              <div class="section-kicker">Visit &amp; Connect</div>
+              <h2 class="section-title">PSM MART Marketplace</h2>
+              <ul class="info-list">
+                <li class="info-row">
+                  <span class="info-label">Business Category</span>
+                  <span class="info-val">Clothing Wholesale Marketplace</span>
+                </li>
+                <li class="info-row">
+                  <span class="info-label">Address</span>
+                  <span class="info-val">Near Kelawali Masjid, Jamalpur, Ahmedabad, Gujarat</span>
+                </li>
+                <li class="info-row">
+                  <span class="info-label">Store Hours</span>
+                  <span class="info-val" style="color: var(--accent-emerald);">Open · Closes 9:00 PM</span>
+                </li>
+                <li class="info-row">
+                  <span class="info-label">Phone &amp; WhatsApp</span>
+                  <a href="tel:+918866300736" class="info-val">+91 8866300736</a>
+                </li>
+              </ul>
+
+              <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=PSM+MART+Near+Kelawali+Masjid+Jamalpur+Ahmedabad+Gujarat"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-primary"
+                >
+                  Get Google Maps Directions
+                </a>
+                <a href="tel:+918866300736" class="btn-outline">Call +91 8866300736</a>
+              </div>
+            </div>
+
+            <div class="contact-panel">
+              <div class="section-kicker">Direct Trade Enquiry</div>
+              <h2 class="section-title">Request Wholesale Catalogue Rates</h2>
+              <p style="margin: 8px 0 0; font-size: 0.875rem; color: var(--ink-secondary);">
+                Enter your shop details below to generate a verified WhatsApp message directly to PSM MART.
+              </p>
+
+              <form class="form-stack" id="enquiryForm" novalidate>
+                <div class="field-group">
+                  <label for="buyerName">Your Name / Store Name</label>
+                  <input id="buyerName" type="text" maxlength="60" required placeholder="e.g. Classic Menswear" />
+                </div>
+                <div class="field-group">
+                  <label for="buyerCity">City / Market</label>
+                  <input id="buyerCity" type="text" maxlength="50" required placeholder="e.g. Ahmedabad / Surat" />
+                </div>
+                <div class="field-group">
+                  <label for="interestCat">Preferred Collection</label>
+                  <select id="interestCat">
+                    <option value="All Men's Casual Shirts">All Men's Casual Shirts</option>
+                    <option value="Checks Shirts (Azlon / Nakoda)">Checks Shirts (Azlon / Nakoda)</option>
+                    <option value="Printed Shirts (Magic Boy / Lion Force)">Printed Shirts (Magic Boy / Lion Force)</option>
+                    <option value="Linen Stripes & Pinstripes">Linen Stripes &amp; Pinstripes</option>
+                    <option value="Plain Solids (18 Shades)">Plain Solids (18 Shades)</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="buyerNotes">Design Numbers or Lot Requirement (Optional)</label>
+                  <textarea id="buyerNotes" rows="2" maxlength="160" placeholder="e.g. D.No 3184, 3168, 4828"></textarea>
+                </div>
+
+                <div class="form-feedback" id="formFeedback" role="status"></div>
+
+                <button type="submit" class="btn-accent" style="width: 100%;">
+                  Prepare &amp; Open WhatsApp Enquiry
+                </button>
+                <a
+                  id="preparedWaLink"
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-primary"
+                  style="display: none; width: 100%;"
+                >
+                  Click Here to Send on WhatsApp ↗
+                </a>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================================================================
+         CLEAN FOOTER
+         =================================================================== -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>PSM MART</strong> · Clothing Wholesale Marketplace · Near Kelawali Masjid, Jamalpur, Ahmedabad, Gujarat
+        </div>
+        <div style="display: flex; gap: 18px; flex-wrap: wrap;">
+          <a href="/assets/aistudio/Shirt_b83f1655.pdf" download="PSM-MART-Wholesale-Catalogue.pdf">Download PDF</a>
+          <a href="tel:+918866300736">+91 8866300736</a>
+          <a
+            href="https://wa.me/918866300736"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            WhatsApp
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <div class="toast-notice" id="toastNotice" role="status" aria-live="polite"></div>
+
+    <!-- ===================================================================
+         PURE VANILLA JAVASCRIPT (Zero External Dependencies, XSS-Safe DOM)
+         =================================================================== -->
+    <script>
+      (function () {
+        'use strict';
+
+        // 1. Safe Toast Notification (never uses window.alert)
+        var toastEl = document.getElementById('toastNotice');
+        var toastTimer = null;
+        function showToast(msg) {
+          if (!toastEl) return;
+          toastEl.textContent = msg;
+          toastEl.classList.add('show');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () {
+            toastEl.classList.remove('show');
+          }, 3000);
+        }
+
+        // 2. Mobile Navigation Drawer
+        var menuBtn = document.getElementById('mobileMenuToggle');
+        var drawer = document.getElementById('mobileDrawer');
+        if (menuBtn && drawer) {
+          menuBtn.addEventListener('click', function () {
+            var isOpen = drawer.classList.toggle('open');
+            menuBtn.setAttribute('aria-expanded', String(isOpen));
+          });
+          var mobileLinks = drawer.querySelectorAll('a');
+          mobileLinks.forEach(function (link) {
+            link.addEventListener('click', function () {
+              drawer.classList.remove('open');
+              menuBtn.setAttribute('aria-expanded', 'false');
+            });
+          });
+        }
+
+        // 3. Google Drive Image Resilient Multi-Endpoint Loader
+        function attachDriveFallback(imgEl, fallbackEl) {
+          var driveId = imgEl.getAttribute('data-drive-id');
+          if (!driveId) return;
+          var candidates = [
+            'https://drive.google.com/thumbnail?id=' + encodeURIComponent(driveId) + '&sz=w1600',
+            'https://lh3.googleusercontent.com/d/' + encodeURIComponent(driveId) + '=w1600',
+            'https://drive.google.com/uc?export=view&id=' + encodeURIComponent(driveId)
+          ];
+          var idx = 0;
+          imgEl.addEventListener('error', function () {
+            idx += 1;
+            if (idx < candidates.length) {
+              imgEl.src = candidates[idx];
+            } else {
+              imgEl.style.display = 'none';
+              if (fallbackEl) {
+                fallbackEl.style.display = 'flex';
+                fallbackEl.classList.add('visible');
+              }
+            }
+          });
+        }
+
+        var heroImg = document.getElementById('heroFeaturedImg');
+        var heroFallback = document.getElementById('heroVisualFallback');
+        if (heroImg) {
+          heroImg.setAttribute('data-drive-id', '1XO6dMJ810ynK3r6OrhSbx3Q9UhfWzLKT');
+          attachDriveFallback(heroImg, heroFallback);
+        }
+
+        var slideImgs = document.querySelectorAll('.slide-img');
+        slideImgs.forEach(function (img) {
+          var fallback = img.parentElement ? img.parentElement.querySelector('.slide-fallback') : null;
+          attachDriveFallback(img, fallback);
+        });
+
+        // 4. Slideshow Controller
+        var slides = document.querySelectorAll('.slide-item');
+        var thumbBtns = document.querySelectorAll('.slide-thumb-btn');
+        var prevBtn = document.getElementById('prevSlideBtn');
+        var nextBtn = document.getElementById('nextSlideBtn');
+        var toggleAutoBtn = document.getElementById('toggleAutoSlideBtn');
+        var currentSlide = 0;
+        var autoSlideEnabled = true;
+        var slideInterval = null;
+
+        function setSlide(index) {
+          var total = slides.length;
+          currentSlide = ((index % total) + total) % total;
+          slides.forEach(function (s, i) {
+            s.classList.toggle('active', i === currentSlide);
+          });
+          thumbBtns.forEach(function (btn, i) {
+            btn.classList.toggle('active', i === currentSlide);
+          });
+        }
+
+        function startAutoSlide() {
+          stopAutoSlide();
+          if (!autoSlideEnabled) return;
+          if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          slideInterval = setInterval(function () {
+            setSlide(currentSlide + 1);
+          }, 4800);
+        }
+
+        function stopAutoSlide() {
+          if (slideInterval) {
+            clearInterval(slideInterval);
+            slideInterval = null;
+          }
+        }
+
+        if (prevBtn) {
+          prevBtn.addEventListener('click', function () {
+            setSlide(currentSlide - 1);
+            startAutoSlide();
+          });
+        }
+        if (nextBtn) {
+          nextBtn.addEventListener('click', function () {
+            setSlide(currentSlide + 1);
+            startAutoSlide();
+          });
+        }
+        thumbBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var target = parseInt(btn.getAttribute('data-goto') || '0', 10);
+            setSlide(target);
+            startAutoSlide();
+          });
+        });
+        if (toggleAutoBtn) {
+          toggleAutoBtn.addEventListener('click', function () {
+            autoSlideEnabled = !autoSlideEnabled;
+            toggleAutoBtn.textContent = autoSlideEnabled ? 'Pause Slides' : 'Play Slides';
+            if (autoSlideEnabled) {
+              startAutoSlide();
+            } else {
+              stopAutoSlide();
+            }
+          });
+        }
+        startAutoSlide();
+
+        // 5. Google Business Profile Share & Save (.vcf Contact Card)
+        var shareBtn = document.getElementById('shareProfileBtn');
+        if (shareBtn) {
+          shareBtn.addEventListener('click', function () {
+            var shareData = {
+              title: 'PSM MART — Clothing Wholesale Marketplace',
+              text: 'PSM MART Wholesale Men\'s Clothing & Casual Wear · Near Kelawali Masjid, Jamalpur, Ahmedabad · +91 8866300736',
+              url: window.location.href
+            };
+            if (navigator.share) {
+              navigator.share(shareData).catch(function () {});
+            } else if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(shareData.text + ' — ' + shareData.url).then(function () {
+                showToast('Store link and details copied to clipboard.');
+              });
+            } else {
+              showToast('PSM MART · +91 8866300736 · Jamalpur, Ahmedabad');
+            }
+          });
+        }
+
+        var saveBtn = document.getElementById('saveCardBtn');
+        if (saveBtn) {
+          saveBtn.addEventListener('click', function () {
+            try {
+              localStorage.setItem('psm_mart_saved', 'true');
+            } catch (e) {}
+            var vcard = [
+              'BEGIN:VCARD',
+              'VERSION:3.0',
+              'FN:PSM MART (Clothing Wholesale)',
+              'ORG:PSM MART',
+              'TEL;TYPE=WORK,VOICE:+918866300736',
+              'ADR;TYPE=WORK:;;Near Kelawali Masjid, Jamalpur;Ahmedabad;Gujarat;;India',
+              'NOTE:Men\'s Clothing & Casual Wear Wholesale Marketplace. Open till 9 PM.',
+              'END:VCARD'
+            ].join('\n');
+            var blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
+            var url = URL.createObjectURL(blob);
+            var dl = document.createElement('a');
+            dl.href = url;
+            dl.download = 'PSM-MART-Ahmedabad.vcf';
+            document.body.appendChild(dl);
+            dl.click();
+            document.body.removeChild(dl);
+            setTimeout(function () {
+              URL.revokeObjectURL(url);
+            }, 1000);
+            showToast('PSM MART contact card saved (.vcf downloaded).');
+          });
+        }
+
+        // 6. PDF Inline Preview & Print Controls
+        var togglePdfBtn = document.getElementById('togglePdfViewerBtn');
+        var closePdfBtn = document.getElementById('closePdfViewerBtn');
+        var pdfWrap = document.getElementById('pdfViewerWrap');
+        var printBtn = document.getElementById('printCatalogueBtn');
+
+        if (togglePdfBtn && pdfWrap) {
+          togglePdfBtn.addEventListener('click', function () {
+            var opened = pdfWrap.classList.toggle('open');
+            togglePdfBtn.textContent = opened ? 'Hide PDF Preview' : 'Preview PDF Here';
+          });
+        }
+        if (closePdfBtn && pdfWrap && togglePdfBtn) {
+          closePdfBtn.addEventListener('click', function () {
+            pdfWrap.classList.remove('open');
+            togglePdfBtn.textContent = 'Preview PDF Here';
+          });
+        }
+        if (printBtn) {
+          printBtn.addEventListener('click', function () {
+            window.print();
+          });
+        }
+
+        // 7. Complete 55-Design Directory Extracted from Shirt_b83f1655.pdf (Zero Prices!)
+        var CATALOGUE_DATA = [
+          { dno: '3184', page: 1, title: 'Azlon Soft Slub Checks', cat: 'checks', brand: 'Azlon', shades: '6 Shades', c1: '#64748b', c2: '#cbd5e1', c3: '#1e293b' },
+          { dno: '3111', page: 2, title: 'Designer Window Checks', cat: 'checks', brand: 'Azlon DS', shades: '3 Shades', c1: '#785a47', c2: '#f5f0eb', c3: '#3f624d' },
+          { dno: '3168', page: 3, title: 'Solid Casuals Collection', cat: 'solids', brand: 'Azlon', shades: '18 Shades', c1: '#581c2b', c2: '#1e3a5f', c3: '#65a30d' },
+          { dno: '4758', page: 4, title: 'Heritage Woven Checks', cat: 'checks', brand: 'Azlon', shades: '3 Shades', c1: '#a68b67', c2: '#27272a', c3: '#e2e8f0' },
+          { dno: '1044', page: 5, title: 'Botanical Sketch Print', cat: 'prints', brand: 'Magic Boy', shades: '3 Shades', c1: '#7c9082', c2: '#cbb99d', c3: '#d1d5db' },
+          { dno: '4745', page: 6, title: 'Micro Tile Geo Print', cat: 'prints', brand: 'Lion Force', shades: '3 Shades', c1: '#6b8c85', c2: '#a87d7d', c3: '#737b80' },
+          { dno: '4751', page: 7, title: 'Minimal Dot & Dash Print', cat: 'prints', brand: 'Magic Boy', shades: '3 Shades', c1: '#cbd5e1', c2: '#78716c', c3: '#111827' },
+          { dno: '1064', page: 8, title: 'Bold Urban Checks', cat: 'checks', brand: 'Azlon', shades: '3 Shades', c1: '#334155', c2: '#5c4033', c3: '#14532d' },
+          { dno: '4828', page: 9, title: 'Wide Linen Vertical Stripes', cat: 'stripes', brand: 'Nakoda', shades: '6 Shades', c1: '#9a8478', c2: '#84a98c', c3: '#64748b' },
+          { dno: '4825', page: 10, title: 'Classic Dual-Tone Stripes', cat: 'stripes', brand: 'Azlon', shades: '6 Shades', c1: '#7c9068', c2: '#8b5e73', c3: '#6b9ac4' },
+          { dno: '4749', page: 11, title: 'Alpha Fine Pin-Stripes', cat: 'stripes', brand: 'Lion Force', shades: '6 Shades', c1: '#475569', c2: '#84a98c', c3: '#a89f91' },
+          { dno: '3193', page: 12, title: 'Brushed Pastel Checks', cat: 'checks', brand: 'Azlon', shades: '3 Shades', c1: '#475569', c2: '#9d8189', c3: '#6b8f71' },
+          { dno: '3194', page: 13, title: 'Executive Tartan Checks', cat: 'checks', brand: 'Azlon', shades: '3 Shades', c1: '#4b5563', c2: '#5c4738', c3: '#e5e5e5' },
+          { dno: '3192', page: 14, title: 'Earthy Double-Line Checks', cat: 'checks', brand: 'Azlon', shades: '3 Shades', c1: '#4d6a53', c2: '#6d4c41', c3: '#cbd5e1' },
+          { dno: '3187', page: 15, title: 'Artisanal Leaf Grid Print', cat: 'prints', brand: 'Azlon', shades: '3 Shades', c1: '#a89f7d', c2: '#8c9678', c3: '#3b82f6' },
+          { dno: '1207', page: 16, title: 'Diamond Motif Print', cat: 'prints', brand: 'Azlon', shades: '6 Shades', c1: '#881337', c2: '#1e3a8a', c3: '#14532d' },
+          { dno: '3190', page: 17, title: 'Monochrome Rose Shadow Print', cat: 'prints', brand: 'Azlon', shades: '3 Shades', c1: '#64748b', c2: '#7c6a46', c3: '#1f2937' },
+          { dno: '3196A', page: 18, title: 'Crisp Windowpane Checks', cat: 'checks', brand: 'Azlon', shades: '3 Shades', c1: '#f1f5f9', c2: '#2d4a3e', c3: '#78716c' },
+          { dno: '3188', page: 19, title: 'Bamboo Leaf Abstract Print', cat: 'prints', brand: 'Azlon', shades: '3 Shades', c1: '#6b705c', c2: '#5c8098', c3: '#8c6270' },
+          { dno: '3185', page: 20, title: 'Micro Grid Checks', cat: 'checks', brand: 'Azlon', shades: '6 Shades', c1: '#374151', c2: '#7f1d1d', c3: '#064e3b' },
+          { dno: '3189', page: 21, title: 'Midnight Floral Outline', cat: 'prints', brand: 'Nakoda', shades: '2 Shades', c1: '#3f4a3c', c2: '#475569', c3: '#e2e8f0' },
+          { dno: '3181', page: 22, title: 'Contrast Monochrome Checks', cat: 'checks', brand: 'Nakoda', shades: '6 Shades', c1: '#1f2937', c2: '#065f46', c3: '#7f1d1d' },
+          { dno: '1085', page: 23, title: 'Rich Flannel Tartan Checks', cat: 'checks', brand: 'Azlon', shades: '6 Shades', c1: '#1d4ed8', c2: '#b45309', c3: '#0f766e' },
+          { dno: '1086', page: 24, title: 'Deep Forest Twill Checks', cat: 'checks', brand: 'Azlon', shades: '6 Shades', c1: '#0f4c5c', c2: '#9a3412', c3: '#581c3b' },
+          { dno: '1087', page: 25, title: 'Saturated Club Checks', cat: 'checks', brand: 'Azlon', shades: '6 Shades', c1: '#2563eb', c2: '#7c2d12', c3: '#115e59' },
+          { dno: '3112', page: 26, title: 'Indigo Designer Checks', cat: 'checks', brand: 'Nakoda DS', shades: '6 Shades', c1: '#1e3a8a', c2: '#14532d', c3: '#57534e' },
+          { dno: '3110', page: 27, title: 'Subtle Madras Checks', cat: 'checks', brand: 'Nakoda DS', shades: '3 Shades', c1: '#475569', c2: '#64748b', c3: '#9d7579' },
+          { dno: '1070', page: 28, title: 'Executive Medallion Print', cat: 'prints', brand: 'Azlon', shades: '3 Shades', c1: '#7f1d1d', c2: '#1e293b', c3: '#0f172a' },
+          { dno: '1071', page: 29, title: 'Pixel Cube Micro Print', cat: 'prints', brand: 'Azlon', shades: '3 Shades', c1: '#334155', c2: '#111827', c3: '#cbd5e1' },
+          { dno: '1073', page: 30, title: 'Royal Lattice Micro Print', cat: 'prints', brand: 'Azlon', shades: '3 Shades', c1: '#1e3a8a', c2: '#7f1d1d', c3: '#1f2937' },
+          { dno: '1072', page: 31, title: 'Fine Paisley Leaf Print', cat: 'prints', brand: 'Azlon', shades: '3 Shades', c1: '#1e3a5f', c2: '#881337', c3: '#111827' },
+          { dno: '4769', page: 32, title: 'Modern Ring & Diamond Print', cat: 'prints', brand: 'Azlon', shades: '3 Shades', c1: '#526d7a', c2: '#6e6556', c3: '#f1f5f9' },
+          { dno: '4765', page: 33, title: 'Architectural Block Print', cat: 'prints', brand: 'Azlon', shades: '3 Shades', c1: '#4b7b96', c2: '#8c8375', c3: '#e2e8f0' },
+          { dno: '4766', page: 34, title: 'Resort Daisy Motif Print', cat: 'prints', brand: 'Azlon', shades: '3 Shades', c1: '#9c8667', c2: '#443c37', c3: '#f8fafc' },
+          { dno: '4768', page: 35, title: 'Studio Micro Graph Checks', cat: 'checks', brand: 'Azlon', shades: '3 Shades', c1: '#4a3b36', c2: '#9a9668', c3: '#e2e8f0' },
+          { dno: '4748', page: 36, title: 'Circle Texture Micro Print', cat: 'prints', brand: 'Lion Force', shades: '3 Shades', c1: '#6c8580', c2: '#8f826c', c3: '#5a6e7c' },
+          { dno: '4756', page: 37, title: 'Wireframe Grid Checks', cat: 'checks', brand: 'Lion Force', shades: '2 Shades', c1: '#1d4ed8', c2: '#3f3f46', c3: '#cbd5e1' },
+          { dno: '1067', page: 38, title: 'Crimson & Olive Checks', cat: 'checks', brand: 'Azlon', shades: '3 Shades', c1: '#7f1d1d', c2: '#6b6331', c3: '#334155' },
+          { dno: '1061', page: 39, title: 'Square Contrast Checks', cat: 'checks', brand: 'Azlon', shades: '6 Shades', c1: '#1f2937', c2: '#6d4c3d', c3: '#1e3a8a' },
+          { dno: '1062', page: 40, title: 'Fine Tattersall Checks', cat: 'checks', brand: 'Azlon', shades: '6 Shades', c1: '#064e3b', c2: '#5c4033', c3: '#1e293b' },
+          { dno: '1045', page: 41, title: 'Feather Arrow Micro Print', cat: 'prints', brand: 'Magic Boy', shades: '3 Shades', c1: '#8b9d83', c2: '#cbb799', c3: '#e2e8f0' },
+          { dno: '3133', page: 42, title: 'Bold Buffalo Square Checks', cat: 'checks', brand: 'Azlon', shades: '3 Shades', c1: '#5d474c', c2: '#475569', c3: '#111827' },
+          { dno: '7099', page: 43, title: 'Autumn Maple Leaf Print', cat: 'prints', brand: 'Magic Boy', shades: '2 Shades', c1: '#476a8a', c2: '#f1f5f9', c3: '#1e293b' },
+          { dno: '4741', page: 44, title: 'Kabali Soft Tone Checks', cat: 'checks', brand: 'Azlon', shades: '6 Shades', c1: '#8c727c', c2: '#5b8266', c3: '#64748b' },
+          { dno: '1084', page: 45, title: 'Plum & Navy Heritage Checks', cat: 'checks', brand: 'Azlon', shades: '6 Shades', c1: '#6d2336', c2: '#0c4a6e', c3: '#14532d' },
+          { dno: '3108', page: 46, title: 'Kabali Pastel Checks', cat: 'checks', brand: 'Nakoda', shades: '6 Shades', c1: '#a66e6e', c2: '#5b8c7a', c3: '#889966' },
+          { dno: '3196B', page: 47, title: 'Charcoal Pinstripe Lining', cat: 'stripes', brand: 'Azlon', shades: '3 Shades', c1: '#27272a', c2: '#1e293b', c3: '#cbd5e1' },
+          { dno: '3198', page: 48, title: 'Olive & Sand Fine Lining', cat: 'stripes', brand: 'Azlon', shades: '3 Shades', c1: '#364133', c2: '#9a8c6c', c3: '#1e293b' },
+          { dno: '3205', page: 49, title: 'Bronze & Indigo Geo Print', cat: 'prints', brand: 'Azlon', shades: '3 Shades', c1: '#47433e', c2: '#7a5c3c', c3: '#1e3a5f' },
+          { dno: '3201', page: 50, title: 'Teal & Maroon Window Checks', cat: 'checks', brand: 'Azlon', shades: '6 Shades', c1: '#0369a1', c2: '#7f1d1d', c3: '#14532d' },
+          { dno: '1107A', page: 51, title: 'Azlon Deep Plain Solids', cat: 'solids', brand: 'Azlon', shades: '6 Shades', c1: '#581c2b', c2: '#14532d', c3: '#1e293b' },
+          { dno: '1107B', page: 52, title: 'Azlon Light Plain Solids', cat: 'solids', brand: 'Azlon', shades: '5 Shades', c1: '#c4b8ab', c2: '#95bfa2', c3: '#111827' },
+          { dno: '3182', page: 53, title: 'Soft Ivory Overchecks', cat: 'checks', brand: 'Azlon', shades: '3 Shades', c1: '#476a8a', c2: '#7c4d4d', c3: '#3f624d' },
+          { dno: '1063', page: 54, title: 'Classic Navy & Forest Checks', cat: 'checks', brand: 'Azlon', shades: '3 Shades', c1: '#1e3a8a', c2: '#2f4f3e', c3: '#18181b' },
+          { dno: '1066', page: 55, title: 'Mint & Taupe Casual Checks', cat: 'checks', brand: 'Azlon', shades: '3 Shades', c1: '#5d8278', c2: '#8a765c', c3: '#5a7ea3' }
+        ];
+
+        // Generate clean inline SVG textile swatch matching category (no external CDN needed)
+        function createTextileSvg(item) {
+          var svgNS = 'http://www.w3.org/2000/svg';
+          var svg = document.createElementNS(svgNS, 'svg');
+          svg.setAttribute('viewBox', '0 0 320 240');
+          svg.setAttribute('aria-hidden', 'true');
+
+          var defs = document.createElementNS(svgNS, 'defs');
+          var patId = 'pat-' + item.dno.replace(/[^a-zA-Z0-9]/g, '');
+          var pat = document.createElementNS(svgNS, 'pattern');
+          pat.setAttribute('id', patId);
+          pat.setAttribute('patternUnits', 'userSpaceOnUse');
+
+          if (item.cat === 'checks') {
+            pat.setAttribute('width', '40');
+            pat.setAttribute('height', '40');
+            var bg = document.createElementNS(svgNS, 'rect');
+            bg.setAttribute('width', '40');
+            bg.setAttribute('height', '40');
+            bg.setAttribute('fill', item.c1);
+            pat.appendChild(bg);
+
+            var hStripe = document.createElementNS(svgNS, 'rect');
+            hStripe.setAttribute('y', '14');
+            hStripe.setAttribute('width', '40');
+            hStripe.setAttribute('height', '10');
+            hStripe.setAttribute('fill', item.c2);
+            hStripe.setAttribute('opacity', '0.35');
+            pat.appendChild(hStripe);
+
+            var vStripe = document.createElementNS(svgNS, 'rect');
+            vStripe.setAttribute('x', '14');
+            vStripe.setAttribute('width', '10');
+            vStripe.setAttribute('height', '40');
+            vStripe.setAttribute('fill', item.c2);
+            vStripe.setAttribute('opacity', '0.35');
+            pat.appendChild(vStripe);
+
+            var lineH = document.createElementNS(svgNS, 'rect');
+            lineH.setAttribute('y', '28');
+            lineH.setAttribute('width', '40');
+            lineH.setAttribute('height', '2');
+            lineH.setAttribute('fill', item.c3);
+            lineH.setAttribute('opacity', '0.55');
+            pat.appendChild(lineH);
+
+            var lineV = document.createElementNS(svgNS, 'rect');
+            lineV.setAttribute('x', '28');
+            lineV.setAttribute('width', '2');
+            lineV.setAttribute('height', '40');
+            lineV.setAttribute('fill', item.c3);
+            lineV.setAttribute('opacity', '0.55');
+            pat.appendChild(lineV);
+          } else if (item.cat === 'stripes') {
+            pat.setAttribute('width', '24');
+            pat.setAttribute('height', '24');
+            var sBg = document.createElementNS(svgNS, 'rect');
+            sBg.setAttribute('width', '24');
+            sBg.setAttribute('height', '24');
+            sBg.setAttribute('fill', item.c1);
+            pat.appendChild(sBg);
+
+            var sBar = document.createElementNS(svgNS, 'rect');
+            sBar.setAttribute('x', '8');
+            sBar.setAttribute('width', '4');
+            sBar.setAttribute('height', '24');
+            sBar.setAttribute('fill', '#ffffff');
+            sBar.setAttribute('opacity', '0.45');
+            pat.appendChild(sBar);
+
+            var sThin = document.createElementNS(svgNS, 'rect');
+            sThin.setAttribute('x', '18');
+            sThin.setAttribute('width', '1.5');
+            sThin.setAttribute('height', '24');
+            sThin.setAttribute('fill', item.c2);
+            sThin.setAttribute('opacity', '0.6');
+            pat.appendChild(sThin);
+          } else if (item.cat === 'prints') {
+            pat.setAttribute('width', '32');
+            pat.setAttribute('height', '32');
+            var pBg = document.createElementNS(svgNS, 'rect');
+            pBg.setAttribute('width', '32');
+            pBg.setAttribute('height', '32');
+            pBg.setAttribute('fill', item.c1);
+            pat.appendChild(pBg);
+
+            var pDiamond = document.createElementNS(svgNS, 'polygon');
+            pDiamond.setAttribute('points', '16,5 23,16 16,27 9,16');
+            pDiamond.setAttribute('fill', 'none');
+            pDiamond.setAttribute('stroke', '#ffffff');
+            pDiamond.setAttribute('stroke-width', '1.5');
+            pDiamond.setAttribute('opacity', '0.5');
+            pat.appendChild(pDiamond);
+
+            var pDot = document.createElementNS(svgNS, 'circle');
+            pDot.setAttribute('cx', '16');
+            pDot.setAttribute('cy', '16');
+            pDot.setAttribute('r', '2.2');
+            pDot.setAttribute('fill', item.c3);
+            pDot.setAttribute('opacity', '0.7');
+            pat.appendChild(pDot);
+          } else {
+            pat.setAttribute('width', '12');
+            pat.setAttribute('height', '12');
+            var solBg = document.createElementNS(svgNS, 'rect');
+            solBg.setAttribute('width', '12');
+            solBg.setAttribute('height', '12');
+            solBg.setAttribute('fill', item.c1);
+            pat.appendChild(solBg);
+            var weave = document.createElementNS(svgNS, 'line');
+            weave.setAttribute('x1', '0');
+            weave.setAttribute('y1', '0');
+            weave.setAttribute('x2', '12');
+            weave.setAttribute('y2', '12');
+            weave.setAttribute('stroke', '#ffffff');
+            weave.setAttribute('stroke-width', '0.5');
+            weave.setAttribute('opacity', '0.12');
+            pat.appendChild(weave);
+          }
+
+          defs.appendChild(pat);
+          svg.appendChild(defs);
+
+          // Main cloth canvas
+          var rect = document.createElementNS(svgNS, 'rect');
+          rect.setAttribute('width', '320');
+          rect.setAttribute('height', '240');
+          rect.setAttribute('fill', 'url(#' + patId + ')');
+          svg.appendChild(rect);
+
+          // Subtle shirt collar silhouette accent & shade swatch dots
+          var shadePill = document.createElementNS(svgNS, 'rect');
+          shadePill.setAttribute('x', '214');
+          shadePill.setAttribute('y', '192');
+          shadePill.setAttribute('width', '92');
+          shadePill.setAttribute('height', '34');
+          shadePill.setAttribute('rx', '8');
+          shadePill.setAttribute('fill', 'rgba(255,255,255,0.92)');
+          svg.appendChild(shadePill);
+
+          [item.c1, item.c2, item.c3].forEach(function (col, idx) {
+            var c = document.createElementNS(svgNS, 'circle');
+            c.setAttribute('cx', String(234 + idx * 25));
+            c.setAttribute('cy', '209');
+            c.setAttribute('r', '8');
+            c.setAttribute('fill', col);
+            c.setAttribute('stroke', 'rgba(20,23,32,0.2)');
+            c.setAttribute('stroke-width', '1');
+            svg.appendChild(c);
+          });
+
+          return svg;
+        }
+
+        var gridEl = document.getElementById('catalogueGrid');
+        var emptyMsgEl = document.getElementById('emptyCatalogueMsg');
+        var expandWrapEl = document.getElementById('catalogueExpandWrap');
+        var toggleAllBtn = document.getElementById('toggleAllDesignsBtn');
+        var filterBtns = document.querySelectorAll('.filter-tab');
+        var searchInput = document.getElementById('designSearch');
+        var trayEl = document.getElementById('enquiryTray');
+        var trayCountEl = document.getElementById('trayCount');
+        var trayListEl = document.getElementById('trayList');
+        var clearSelBtn = document.getElementById('clearSelectionBtn');
+        var batchWaBtn = document.getElementById('sendBatchWhatsappBtn');
+
+        var activeFilter = 'all';
+        var searchQuery = '';
+        var showAllDesigns = false;
+        var selectedDnos = new Set();
+
+        function updateTray() {
+          var arr = Array.from(selectedDnos);
+          if (arr.length === 0) {
+            trayEl.classList.remove('visible');
+            return;
+          }
+          trayEl.classList.add('visible');
+          trayCountEl.textContent = arr.length + (arr.length === 1 ? ' Design Selected' : ' Designs Selected');
+          trayListEl.textContent = 'D.No: ' + arr.join(', ');
+          var msg = 'Hello PSM MART, please share wholesale rates and availability for Design No: ' + arr.join(', ');
+          batchWaBtn.href = 'https://wa.me/918866300736?text=' + encodeURIComponent(msg);
+        }
+
+        function renderCatalogue() {
+          if (!gridEl) return;
+          while (gridEl.firstChild) {
+            gridEl.removeChild(gridEl.firstChild);
+          }
+
+          var q = searchQuery.trim().toLowerCase();
+          var filtered = CATALOGUE_DATA.filter(function (item) {
+            var catOk = activeFilter === 'all' || item.cat === activeFilter;
+            var queryOk =
+              !q ||
+              item.dno.toLowerCase().indexOf(q) !== -1 ||
+              item.title.toLowerCase().indexOf(q) !== -1 ||
+              item.brand.toLowerCase().indexOf(q) !== -1;
+            return catOk && queryOk;
+          });
+
+          if (filtered.length === 0) {
+            emptyMsgEl.style.display = 'block';
+            if (expandWrapEl) expandWrapEl.style.display = 'none';
+            return;
+          }
+          emptyMsgEl.style.display = 'none';
+
+          var shouldSlice = activeFilter === 'all' && !q && !showAllDesigns && filtered.length > 9;
+          var visibleItems = shouldSlice ? filtered.slice(0, 9) : filtered;
+
+          if (expandWrapEl && toggleAllBtn) {
+            if (activeFilter === 'all' && !q && filtered.length > 9) {
+              expandWrapEl.style.display = 'block';
+              toggleAllBtn.textContent = showAllDesigns
+                ? 'Show Fewer Designs (Top 9)'
+                : 'Show All ' + filtered.length + ' Designs';
+            } else {
+              expandWrapEl.style.display = 'none';
+            }
+          }
+
+          visibleItems.forEach(function (item) {
+            var card = document.createElement('article');
+            card.className = 'design-card';
+
+            var stage = document.createElement('div');
+            stage.className = 'swatch-stage';
+            stage.appendChild(createTextileSvg(item));
+
+            var dnoTag = document.createElement('span');
+            dnoTag.className = 'design-no-label';
+            dnoTag.textContent = 'D.No ' + item.dno;
+            stage.appendChild(dnoTag);
+
+            var body = document.createElement('div');
+            body.className = 'card-body';
+
+            var meta = document.createElement('div');
+            meta.className = 'card-meta-text';
+            meta.textContent = item.brand + ' · ' + item.shades + ' · Page ' + item.page;
+
+            var title = document.createElement('h3');
+            title.className = 'card-title';
+            title.textContent = item.title;
+
+            var rateNote = document.createElement('p');
+            rateNote.className = 'card-rate-note';
+            rateNote.textContent = 'Wholesale Only · Rate on Enquiry';
+
+            var actions = document.createElement('div');
+            actions.className = 'card-actions';
+
+            var selectBtn = document.createElement('button');
+            selectBtn.type = 'button';
+            var isSel = selectedDnos.has(item.dno);
+            selectBtn.className = 'card-btn' + (isSel ? ' selected' : '');
+            selectBtn.textContent = isSel ? 'Selected ✓' : 'Add to Enquiry';
+            selectBtn.addEventListener('click', function () {
+              if (selectedDnos.has(item.dno)) {
+                selectedDnos.delete(item.dno);
+                selectBtn.classList.remove('selected');
+                selectBtn.textContent = 'Add to Enquiry';
+              } else {
+                selectedDnos.add(item.dno);
+                selectBtn.classList.add('selected');
+                selectBtn.textContent = 'Selected ✓';
+              }
+              updateTray();
+            });
+
+            var waLink = document.createElement('a');
+            waLink.className = 'card-btn';
+            waLink.target = '_blank';
+            waLink.rel = 'noopener noreferrer';
+            waLink.textContent = 'WhatsApp';
+            waLink.href =
+              'https://wa.me/918866300736?text=' +
+              encodeURIComponent(
+                'Hello PSM MART, please share wholesale details for D.No ' + item.dno + ' (' + item.title + ').'
+              );
+
+            actions.appendChild(selectBtn);
+            actions.appendChild(waLink);
+
+            body.appendChild(meta);
+            body.appendChild(title);
+            body.appendChild(rateNote);
+            body.appendChild(actions);
+
+            card.appendChild(stage);
+            card.appendChild(body);
+            gridEl.appendChild(card);
+          });
+        }
+
+        if (toggleAllBtn) {
+          toggleAllBtn.addEventListener('click', function () {
+            showAllDesigns = !showAllDesigns;
+            renderCatalogue();
+          });
+        }
+
+        filterBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            filterBtns.forEach(function (b) {
+              b.classList.remove('active');
+            });
+            btn.classList.add('active');
+            activeFilter = btn.getAttribute('data-filter') || 'all';
+            renderCatalogue();
+          });
+        });
+
+        if (searchInput) {
+          searchInput.addEventListener('input', function () {
+            searchQuery = searchInput.value.replace(/[<>]/g, '');
+            renderCatalogue();
+          });
+        }
+
+        if (clearSelBtn) {
+          clearSelBtn.addEventListener('click', function () {
+            selectedDnos.clear();
+            updateTray();
+            renderCatalogue();
+          });
+        }
+
+        renderCatalogue();
+
+        // 8. Input-Sanitized WhatsApp Enquiry Form Builder
+        var enquiryForm = document.getElementById('enquiryForm');
+        var feedbackEl = document.getElementById('formFeedback');
+        var preparedLink = document.getElementById('preparedWaLink');
+
+        function cleanInput(val, maxLen) {
+          return String(val || '')
+            .replace(/[<>`]/g, '')
+            .trim()
+            .slice(0, maxLen);
+        }
+
+        if (enquiryForm) {
+          enquiryForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var name = cleanInput(document.getElementById('buyerName').value, 60);
+            var city = cleanInput(document.getElementById('buyerCity').value, 50);
+            var cat = cleanInput(document.getElementById('interestCat').value, 60);
+            var notes = cleanInput(document.getElementById('buyerNotes').value, 160);
+
+            if (name.length < 2 || city.length < 2) {
+              feedbackEl.style.color = '#b91c1c';
+              feedbackEl.textContent = 'Please enter both your Store Name and City.';
+              preparedLink.style.display = 'none';
+              return;
+            }
+
+            var message =
+              'Wholesale Enquiry for PSM MART\n' +
+              'Name/Store: ' + name + '\n' +
+              'City: ' + city + '\n' +
+              'Interest: ' + cat +
+              (notes ? '\nDesign/Notes: ' + notes : '');
+
+            preparedLink.href = 'https://wa.me/918866300736?text=' + encodeURIComponent(message);
+            preparedLink.style.display = 'inline-flex';
+            feedbackEl.style.color = '#0f5132';
+            feedbackEl.textContent = 'Verified WhatsApp enquiry ready below. Tap to open WhatsApp.';
+            showToast('WhatsApp enquiry message prepared safely.');
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
